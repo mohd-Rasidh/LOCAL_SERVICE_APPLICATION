@@ -9,8 +9,11 @@ import 'screens/main_wrapper.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(); // Assumes user adds google-services.json later
-  
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint("Bypassed Firebase exception: $e");
+  }
   runApp(
     MultiProvider(
       providers: [

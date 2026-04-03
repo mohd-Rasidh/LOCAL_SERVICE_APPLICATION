@@ -1,3 +1,7 @@
+plugins {
+    // Keep your existing plugins here (like id("com.android.application") version "..." apply false)
+    id("com.google.gms.google-services") version "4.4.1" apply false
+}
 allprojects {
     repositories {
         google()
